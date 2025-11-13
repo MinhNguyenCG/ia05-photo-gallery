@@ -1,9 +1,9 @@
 # 📸 Lorem Picsum Photo Gallery
 
-**Demo**: http://localhost:3000/photos _(hoặc triển khai lên Vercel để chia sẻ công khai)_
+**Demo**: https://ia05-photo-gallery.vercel.app/
 
 <p align="center">
-  <img src="./public/picture.png" alt="Lorem Picsum Photo Gallery" width="90%" />
+  <img src="./public/ia05-homepage.png" alt="Lorem Picsum Photo Gallery" width="90%" />
 </p>
 
 ## ✨ Tính năng nổi bật
@@ -25,7 +25,7 @@
 
 ```bash
 # Clone dự án
-git clone <repository-url>
+git clone https://github.com/MinhNguyenCG/ia05-photo-gallery
 cd ia05-photo-gallery
 
 # Cài dependencies
