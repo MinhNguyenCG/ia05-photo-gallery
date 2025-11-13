@@ -1,229 +1,139 @@
-# Lorem Picsum Gallery
+# 📸 Lorem Picsum Photo Gallery
 
-A beautiful, responsive photo gallery app built with **Next.js 14 App Router** and **TypeScript**. This app showcases images from the [Lorem Picsum API](https://picsum.photos/) with infinite scroll functionality.
+**Demo**: http://localhost:3000/photos _(hoặc triển khai lên Vercel để chia sẻ công khai)_
 
-## Features
+<p align="center">
+  <img src="./public/picture.png" alt="Lorem Picsum Photo Gallery" width="90%" />
+</p>
 
-- 📸 **Responsive Photo Grid** - Adapts seamlessly from mobile to desktop
-- ♾️ **Infinite Scroll** - Automatically loads more photos as you scroll
-- 🖼️ **Detail Pages** - Click any photo to view full details
-- ⚡ **Server-Side API Routes** - Avoids CORS issues by fetching from the server
-- 🎨 **Tailwind CSS** - Modern, responsive styling
-- 🔄 **Loading & Error States** - Proper handling of all states
-- 🌐 **Next.js Routing** - Clean URL structure with `/photos` and `/photos/[id]`
+## ✨ Tính năng nổi bật
 
-## Tech Stack
+- 🖼️ **Grid ảnh responsive**: bố cục đẹp mắt từ mobile đến desktop
+- ♾️ **Infinite scroll mượt mà**: tự động tải thêm ảnh khi cuộn
+- 🔍 **Chi tiết ảnh**: xem ảnh full-size, tác giả, kích thước, mô tả placeholder
+- ⛳ **Điều hướng rõ ràng**: `/photos` cho danh sách, `/photos/:id` cho chi tiết
+- 🚦 **Loading & error states**: spinner khi tải, thông báo lỗi kèm nút thử lại
+- 🧭 **404 tùy chỉnh**: hiển thị trang “không tìm thấy” thân thiện
+- ⚙️ **Server-side proxy**: gọi Lorem Picsum qua API nội bộ, tránh CORS
+- 🎨 **Tailwind CSS**: phong cách hiện đại, hỗ trợ dark mode
 
-- **Next.js 14** (App Router)
-- **TypeScript**
-- **Tailwind CSS v4**
-- **React 19**
-- **Lorem Picsum API**
+---
 
-## Project Structure
+## 🚀 Hướng dẫn cài đặt
 
-```
-ia05-photo-gallery/
-├── app/
-│   ├── api/
-│   │   └── photos/
-│   │       ├── route.ts           # GET /api/photos (list)
-│   │       └── [id]/route.ts      # GET /api/photos/:id (single photo)
-│   ├── photos/
-│   │   ├── page.tsx               # Photo gallery with infinite scroll
-│   │   └── [id]/page.tsx          # Photo detail page
-│   ├── layout.tsx
-│   ├── page.tsx
-│   └── globals.css
-├── src/
-│   ├── components/
-│   │   ├── photos/
-│   │   │   ├── PhotoCard.tsx      # Individual photo card
-│   │   │   └── PhotoGrid.tsx      # Responsive grid layout
-│   │   └── ui/
-│   │       ├── Spinner.tsx        # Loading spinner
-│   │       ├── ErrorMessage.tsx   # Error display
-│   │       └── EndOfList.tsx      # End of list indicator
-│   ├── lib/
-│   │   └── picsum.ts              # Helper functions for API calls
-│   └── types/
-│       └── picsum.ts              # TypeScript interfaces
-└── ...config files
-```
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ installed
-- npm, yarn, pnpm, or bun package manager
-
-### Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone <repository-url>
-   cd ia05-photo-gallery
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   # or
-   yarn install
-   # or
-   pnpm install
-   ```
-
-3. Run the development server:
-
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   # or
-   pnpm dev
-   ```
-
-4. Open your browser and navigate to:
-   - **Main Gallery**: [http://localhost:3000/photos](http://localhost:3000/photos)
-   - Home Page: [http://localhost:3000](http://localhost:3000)
-
-### Build for Production
+**Yêu cầu:** Node.js ≥ 18, pnpm / npm / yarn
 
 ```bash
-npm run build
-npm start
+# Clone dự án
+git clone <repository-url>
+cd ia05-photo-gallery
+
+# Cài dependencies
+pnpm install          # hoặc npm install / yarn install
+
+# Chạy local
+pnpm dev              # hoặc npm run dev / yarn dev
 ```
 
-## Usage
+Mở trình duyệt truy cập `http://localhost:3000/photos`.
 
-### Photo Gallery (`/photos`)
+### Build production
 
-- Displays a responsive grid of photos
-- Automatically loads more photos as you scroll down
-- Shows loading spinner while fetching
-- Displays error messages with retry option
-- Indicates when you've reached the end of the gallery
-
-### Photo Detail (`/photos/[id]`)
-
-- Shows full-size image
-- Displays photo metadata:
-  - Author name
-  - Original dimensions
-  - Placeholder description
-- Provides download link for full-size image
-- Back button to return to gallery
-
-## API Routes
-
-### GET `/api/photos`
-
-Fetches a list of photos from Lorem Picsum.
-
-**Query Parameters:**
-
-- `page` (default: 1) - Page number
-- `limit` (default: 20) - Number of photos per page
-
-**Response:**
-
-```json
-{
-  "photos": [
-    {
-      "id": "0",
-      "author": "Alejandro Escamilla",
-      "width": 5000,
-      "height": 3333,
-      "url": "https://unsplash.com/...",
-      "download_url": "https://picsum.photos/..."
-    }
-  ]
-}
+```bash
+pnpm build
+pnpm start            # chạy app đã build
 ```
 
-### GET `/api/photos/[id]`
+---
 
-Fetches details for a single photo.
+## ⚡ Cách dùng
 
-**Response:**
+- Vào `/photos`: cuộn xuống để tải thêm ảnh tự động.
+- Nhấn vào bất kỳ ảnh nào để mở trang chi tiết `/photos/:id`.
+- Tại trang chi tiết, sử dụng nút “Back to gallery” để quay lại.
+- Nếu gặp lỗi tải ảnh, dùng nút “Retry”.
+- Khi hết dữ liệu, thông báo “You’ve reached the end” sẽ xuất hiện.
 
-```json
-{
-  "photo": {
-    "id": "0",
-    "author": "Alejandro Escamilla",
-    "width": 5000,
-    "height": 3333,
-    "url": "https://unsplash.com/...",
-    "download_url": "https://picsum.photos/..."
-  }
-}
+### API nội bộ
+
+- `GET /api/photos?page=1&limit=20`: proxy `https://picsum.photos/v2/list`.
+- `GET /api/photos/:id`: proxy `https://picsum.photos/id/{id}/info`.
+
+---
+
+## 🏗️ Kiến trúc dự án
+
+```
+app/
+├── api/
+│   └── photos/
+│       ├── route.ts           # /api/photos
+│       └── [id]/route.ts      # /api/photos/:id
+├── photos/
+│   ├── page.tsx               # Gallery + infinite scroll (client component)
+│   └── [id]/page.tsx          # Photo detail (server component)
+├── not-found.tsx              # Trang 404 tùy chỉnh
+├── layout.tsx                 # Metadata, fonts, app shell
+└── page.tsx                   # Landing page dẫn người dùng vào gallery
+
+src/
+├── components/
+│   ├── photos/
+│   │   ├── PhotoCard.tsx      # Card từng ảnh
+│   │   └── PhotoGrid.tsx      # Grid responsive
+│   └── ui/
+│       ├── Spinner.tsx
+│       ├── ErrorMessage.tsx
+│       └── EndOfList.tsx
+├── lib/
+│   └── picsum.ts              # Helpers fetch API nội bộ
+└── types/
+    └── picsum.ts              # Kiểu dữ liệu PicsumPhoto
 ```
 
-## Deployment
+---
 
-### Deploy to Vercel
+## 🔑 Công nghệ chính
 
-The easiest way to deploy this Next.js app is using [Vercel](https://vercel.com):
+- **Next.js 14 (App Router)** + **React 19**
+- **TypeScript 5**
+- **Tailwind CSS 4**
+- **Next Image Optimization**
+- **ESLint 9**
+- **Lorem Picsum API**
 
-1. Push your code to GitHub
-2. Import your repository on [Vercel](https://vercel.com/new)
-3. Vercel will automatically detect Next.js and configure the build settings
-4. Click "Deploy"
+---
 
-Your app will be live in minutes!
+## 📐 Đặc tả logic / UX nổi bật
 
-### Deploy to Other Platforms
+1. **Infinite Scroll**
 
-This app can be deployed to any platform that supports Next.js:
+   - `IntersectionObserver` quan sát sentinel cuối trang.
+   - `PAGE_LIMIT = 20`; nếu ít hơn limit → `hasMore = false`.
+   - Spinner hiển thị cả lần load đầu và load tiếp theo.
 
-- **Netlify**
-- **AWS Amplify**
-- **Railway**
-- **Render**
+2. **Chi tiết ảnh**
 
-Refer to the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for platform-specific instructions.
+   - Server component gọi thẳng `https://picsum.photos/id/{id}/info`.
+   - Nếu không tìm thấy → `notFound()` → trang 404 Việt hóa.
+   - Tiêu đề & mô tả dùng placeholder vì API thiếu trường này.
 
-## Key Features Explained
+3. **API nội bộ chống CORS**
 
-### Infinite Scroll
+   - Routes `/api/photos` và `/api/photos/:id` proxy dữ liệu, cache 60 giây.
+   - Xử lý lỗi với status tương ứng, trả JSON thống nhất.
 
-The gallery uses the **Intersection Observer API** to detect when the user scrolls near the bottom of the page. When triggered, it automatically fetches the next page of photos.
+4. **UI thân thiện**
+   - Grid responsive 3→6 cột tùy màn hình.
+   - Card có hover lift nhẹ, dark mode support.
+   - Trang chi tiết có nút tải xuống ảnh full size.
 
-### Server-Side Fetching
+---
 
-To avoid CORS issues with the Lorem Picsum API, all external API calls are made through Next.js API routes (server-side). Client components then fetch from these internal API routes.
+## 🧑‍💻 Đóng góp
 
-### Responsive Design
+PR và ý tưởng mới luôn được chào đón! Fork, tạo branch, gửi pull request theo quy trình chuẩn.
 
-The photo grid uses Tailwind CSS responsive classes:
+---
 
-- **Mobile**: 1 column
-- **Small (sm)**: 2 columns
-- **Medium (md)**: 3 columns
-- **Large (lg)**: 4 columns
-
-### Image Optimization
-
-Next.js `Image` component is used throughout for automatic:
-
-- Image optimization
-- Lazy loading
-- Responsive sizing
-- Format optimization (WebP when supported)
-
-## Learn More
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Lorem Picsum API](https://picsum.photos/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [TypeScript](https://www.typescriptlang.org/)
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
+**Made with ❤️ using Next.js, TypeScript, and Tailwind CSS**
